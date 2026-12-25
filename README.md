@@ -2,8 +2,12 @@
 
 A live web page of the coding agents running on your PC: every Claude Code
 session, its subagents, and any `codex` or `agy` run, with the git state, open
-PRs, issues and CI of the repos they work in, and tokens used today. It works
-on Windows, macOS and Linux.
+PRs, issues and CI of the repos they work in, and tokens used today.
+
+It is for Windows, macOS and Linux. So far it has only been used for real on Linux. On Windows
+and macOS the tests pass with a made-up Claude session, but nobody has run it
+beside a real one yet. If a running session is missing or shows as "ended"
+there, please open an issue.
 
 At the top is a map of who started whom. A link's width is the tokens spent
 through it, and dots run along it while the far end is working. Click a session

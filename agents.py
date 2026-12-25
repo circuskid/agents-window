@@ -7,7 +7,8 @@
 
 🔴 For this PC only. The page shows what your agents say and do, so the server
 listens on 127.0.0.1 and refuses a request that names any other host or comes
-from another site (a web page you visit can send requests to 127.0.0.1).
+from another site (a web page you visit can send requests to 127.0.0.1). A link
+to the page still works from anywhere: following one shows that site nothing.
 
 The feed runs only while a page is open and showing.
 """
@@ -92,9 +93,11 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def allowed(self) -> bool:
-        port = self.server.server_port
-        return (self.headers.get("Host", "").lower() in (f"127.0.0.1:{port}", f"localhost:{port}")
-                and self.headers.get("Sec-Fetch-Site", "none") in ("none", "same-origin"))
+        port, h = self.server.server_port, self.headers
+        if h.get("Host", "").lower() not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+            return False
+        followed_link = self.path == "/" and h.get("Sec-Fetch-Mode") == "navigate" and h.get("Sec-Fetch-Dest") == "document"
+        return followed_link or h.get("Sec-Fetch-Site", "none") in ("none", "same-origin")
 
     def do_GET(self):
         path = self.path.split("?")[0]

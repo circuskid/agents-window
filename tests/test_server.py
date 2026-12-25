@@ -54,6 +54,13 @@ class Pages(unittest.TestCase):
             self.assertEqual(self.get(p, **{"Sec-Fetch-Site": "cross-site"}).status, 403)
         self.assertEqual(self.calls, 0)
 
+    def test_a_followed_link_opens_the_page_only(self):
+        link = {"Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "document"}
+        self.assertEqual(self.get("/", **link).status, 200)
+        self.assertEqual(self.get("/feed", **link).status, 403)
+        self.assertEqual(self.get("/", **{**link, "Sec-Fetch-Dest": "iframe"}).status, 403)
+        self.assertEqual(self.get("/", host="evil.example", **link).status, 403)
+
     def test_only_this_pc(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
 
