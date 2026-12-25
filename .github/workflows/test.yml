@@ -9,6 +9,8 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
         python: ["3.9", "3.13"]
+        exclude:      # GitHub has no Python 3.9 for its newest Ubuntu
+          - { os: ubuntu-latest, python: "3.9" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
